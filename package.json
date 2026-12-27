@@ -1,0 +1,36 @@
+{
+  "name": "twiggy-genie",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "mcp-server",
+    "worker",
+    "evals"
+  ],
+  "scripts": {
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:mcp": "npm --workspace=mcp-server run dev",
+    "dev:worker": "npm --workspace=worker run dev",
+    "build": "npm --workspace=backend run prisma:generate && npm run build --workspaces --if-present",
+    "typecheck": "npm --workspace=backend run prisma:generate && npm --workspace=backend run build && npm --workspace=mcp-server run build && npm run typecheck --workspaces --if-present",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "globals": "^17.0.0",
+    "prettier": "^3.10.3",
+    "typescript": "~5.9.3",
+    "typescript-eslint": "^8.77.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --color-cream: #faf6f0;
+  --color-parchment: #f3ece1;
+  --color-linen: #fffdf9;
+  --color-stone: #e4dbcd;
+  --color-charcoal: #1e1b18;
+  --color-slate-ink: #5e574e;
+  --color-saffron: #f9571f;
+  --color-saffron-deep: #dc420e;
+  --color-saffron-soft: #fff0e9;
+  --color-cardamom: #1e7b4e;
+  --color-turmeric: #d9820b;
+  --color-crimson: #c83232;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-cream);
+    color: var(--color-charcoal);
+    scroll-behavior: smooth;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.editorial-grid-bg {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(249, 87, 31, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 88% 14%, rgba(217, 130, 11, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 52% 95%, rgba(30, 123, 78, 0.06) 0%, transparent 42%),
+    linear-gradient(to right, rgba(30, 27, 24, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(30, 27, 24, 0.03) 1px, transparent 1px);
+  background-size:
+    100% 100%,
+    100% 100%,
+    100% 100%,
+    44px 44px,
+    44px 44px;
+}
+
+.glass-surface {
+  background: rgba(255, 253, 249, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
